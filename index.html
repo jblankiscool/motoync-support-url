@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotoCync Support</title>
+    <meta name="description" content="MotoCync Support — help center, FAQs, troubleshooting, and contact." />
+    <style>
+      :root{
+        --bg:#0b0f14;
+        --card:#101824;
+        --text:#e8eef6;
+        --muted:#a9b6c7;
+        --line:rgba(255,255,255,.10);
+        --accent:#7dd3fc;
+        --accent2:#34d399;
+        --warn:#fbbf24;
+        --bad:#fb7185;
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+        background:
+          radial-gradient(1200px 900px at 20% -10%, rgba(125,211,252,.14), transparent 55%),
+          radial-gradient(900px 700px at 80% 0%, rgba(52,211,153,.11), transparent 60%),
+          var(--bg);
+        color:var(--text);
+        line-height:1.55;
+      }
+      a{color:var(--accent);text-decoration:none}
+      a:hover{text-decoration:underline}
+      .wrap{max-width:1100px;margin:0 auto;padding:34px 18px 70px}
+      .topbar{
+        display:flex;align-items:center;justify-content:space-between;gap:12px;
+        margin-bottom:18px;
+      }
+      .brand{
+        display:flex;align-items:center;gap:10px;
+        padding:10px 12px;border:1px solid var(--line);border-radius:14px;
+        background:rgba(16,24,36,.65);
+        backdrop-filter:blur(10px);
+      }
+      .logo{
+        width:36px;height:36px;border-radius:12px;
+        background:linear-gradient(135deg, rgba(125,211,252,.35), rgba(52,211,153,.25));
+        border:1px solid rgba(255,255,255,.10);
+      }
+      .brand h1{font-size:16px;margin:0}
+      .brand .tag{font-size:12px;color:var(--muted);margin-top:2px}
+      .nav{
+        display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;
+      }
+      .nav a{
+        font-size:12px;color:var(--text);
+        border:1px solid var(--line);
+        padding:8px 10px;border-radius:999px;
+        background:rgba(16,24,36,.45);
+      }
+      .nav a:hover{border-color:rgba(125,211,252,.35);text-decoration:none}
+      .hero{
+        border:1px solid var(--line);border-radius:18px;
+        background:rgba(16,24,36,.65);
+        padding:22px 20px;
+        backdrop-filter:blur(10px);
+      }
+      .hero h2{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+      .hero p{margin:0;color:var(--muted)}
+      .ctaRow{
+        display:flex;gap:10px;flex-wrap:wrap;margin-top:14px
+      }
+      .btn{
+        display:inline-flex;align-items:center;gap:8px;
+        padding:10px 12px;border-radius:12px;
+        border:1px solid var(--line);
+        background:rgba(11,15,20,.35);
+        color:var(--text);font-size:13px;
+      }
+      .btn.primary{
+        border-color:rgba(125,211,252,.35);
+        background:rgba(125,211,252,.12);
+      }
+      .btn.good{
+        border-color:rgba(52,211,153,.35);
+        background:rgba(52,211,153,.10);
+      }
+      .btn:hover{text-decoration:none;border-color:rgba(255,255,255,.22)}
+      .grid{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap:14px;
+        margin-top:14px;
+      }
+      @media (max-width: 900px){
+        .grid{grid-template-columns:1fr}
+      }
+      .card{
+        border:1px solid var(--line);border-radius:18px;
+        background:rgba(16,24,36,.55);
+        padding:18px 18px;
+      }
+      .card h3{margin:0 0 10px;font-size:16px}
+      .muted{color:var(--muted)}
+      .list{margin:10px 0 0;padding-left:18px}
+      .list li{margin:6px 0;color:var(--muted)}
+      .chipRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+      .chip{
+        font-size:12px;padding:7px 10px;border-radius:999px;
+        border:1px solid var(--line);
+        background:rgba(11,15,20,.35);
+        color:var(--text);
+      }
+      .chip.good{border-color:rgba(52,211,153,.35);color:var(--accent2)}
+      .chip.warn{border-color:rgba(251,191,36,.35);color:var(--warn)}
+      .chip.bad{border-color:rgba(251,113,133,.35);color:var(--bad)}
+      .divider{height:1px;background:var(--line);margin:14px 0}
+      .faqItem{
+        border:1px solid var(--line);
+        border-radius:14px;
+        background:rgba(11,15,20,.25);
+        margin-top:10px;
+        overflow:hidden;
+      }
+      .faqQ{
+        width:100%;
+        text-align:left;
+        padding:12px 12px;
+        background:transparent;
+        border:none;
+        color:var(--text);
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        cursor:pointer;
+        font-size:13px;
+      }
+      .faqA{
+        display:none;
+        padding:0 12px 12px 12px;
+        color:var(--muted);
+        font-size:13px;
+      }
+      .faqA p{margin:8px 0 0}
+      .footer{
+        margin-top:22px;
+        color:var(--muted);
+        font-size:12px;
+      }
+      code{
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        font-size: 12px;
+        color: #dbeafe;
+        background: rgba(2,6,23,.6);
+        border: 1px solid rgba(255,255,255,.10);
+        padding: 2px 6px;
+        border-radius: 8px;
+      }
+      .anchorLink{scroll-margin-top:18px}
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>MotoCync</h1>
+            <div class="tag">Train the Rider. Protect the Bike.</div>
+          </div>
+        </div>
+
+        <div class="nav">
+          <a href="#contact" class="anchorLink">Contact</a>
+          <a href="#faq" class="anchorLink">FAQ</a>
+          <a href="#troubleshooting" class="anchorLink">Troubleshooting</a>
+          <a href="#privacy" class="anchorLink">Privacy</a>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h2>MotoCync Support</h2>
+        <p>
+          Help, FAQs, and troubleshooting for ride logs, bike tracking, and dirt bike video analysis.
+          MotoCync is free to use with no subscriptions.
+        </p>
+
+        <div class="ctaRow">
+          <!-- Replace email with your real support email -->
+          <a class="btn primary" href="mailto:support@yourdomain.com?subject=MotoCync%20Support%20Request">
+            Email Support
+          </a>
+          <!-- Replace with your privacy policy URL -->
+          <a class="btn good" href="https://YOUR-USERNAME.github.io/YOUR-PRIVACY-REPO/" target="_blank" rel="noreferrer">
+            Privacy Policy
+          </a>
+          <a class="btn" href="#troubleshooting">Video Analysis Help</a>
+        </div>
+
+        <div class="chipRow">
+          <span class="chip good">No ads</span>
+          <span class="chip good">No subscriptions</span>
+          <span class="chip good">No tracking</span>
+          <span class="chip warn">Video analysis requires dirt bike clips</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card" id="contact">
+          <h3>Contact</h3>
+          <p class="muted">
+            For the fastest support, email us with:
+            your device model, iOS/Android version, and a short description of what happened.
+          </p>
+          <ul class="list">
+            <li><strong>Email:</strong> <a href="mailto:support@yourdomain.com?subject=MotoCync%20Support%20Request">support@yourdomain.com</a></li>
+            <li><strong>Typical response:</strong> 24–48 hours</li>
+            <li><strong>Include:</strong> screenshots + what button you tapped</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <h3>What MotoCync does</h3>
+          <ul class="list">
+            <li>Log rides and training sessions</li>
+            <li>Track bike usage / engine hours</li>
+            <li>Store maintenance history</li>
+            <li>Upload dirt bike riding videos for AI-assisted technique feedback</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Quick Fixes</h3>
+          <ul class="list">
+            <li><strong>Buttons not working:</strong> fully close the app and reopen.</li>
+            <li><strong>Upload failing:</strong> try a shorter clip (8–20 seconds) and ensure strong signal.</li>
+            <li><strong>Can’t pick a video:</strong> allow Photos access in Settings.</li>
+            <li><strong>Camera won’t open:</strong> allow Camera access in Settings.</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <h3>Recommended clip setup</h3>
+          <ul class="list">
+            <li>Side view, full rider + bike in frame</li>
+            <li>10–30 feet away, steady filming</li>
+            <li>8–20 seconds long</li>
+            <li>Motocross / dirt bike only</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" id="faq">
+        <h3>FAQ</h3>
+
+        <div class="faqItem">
+          <button class="faqQ" type="button">
+            Is MotoCync free? <span>+</span>
+          </button>
+          <div class="faqA">
+            <p>Yes. MotoCync is free to use and has no subscriptions.</p>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqQ" type="button">
+            Why won’t the app analyze my video? <span>+</span>
+          </button>
+          <div class="faqA">
+            <p>
+              MotoCync only analyzes <strong>dirt bike / motocross riding videos</strong>. If the rider + bike aren’t clearly visible,
+              or if it’s not a dirt bike clip, the app will reject it.
+            </p>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqQ" type="button">
+            Do you show ads or track me? <span>+</span>
+          </button>
+          <div class="faqA">
+            <p>No ads. No tracking. We do not sell personal data.</p>
+          </div>
+        </div>
+
+        <div class="faqItem">
+          <button class="faqQ" type="button">
+            What permissions does MotoCync need? <span>+</span>
+          </button>
+          <div class="faqA">
+            <p>
+              Camera (record a riding clip), Photos (select an existing clip), and Microphone (optional audio in video).
+              Permissions are only requested when you choose a feature that needs them.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="troubleshooting">
+        <h3>Troubleshooting</h3>
+        <p class="muted">Common issues and how to fix them.</p>
+
+        <div class="divider"></div>
+
+        <h4>Video analysis rejects my clip</h4>
+        <ul class="list">
+          <li>Make sure it’s a <strong>dirt bike / motocross riding</strong> video (not mountain bike, ATV, car, etc.).</li>
+          <li>Keep the <strong>full rider + bike</strong> visible for most of the clip.</li>
+          <li>Use a side angle and avoid extreme zoom.</li>
+          <li>Try an 8–20 second clip.</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h4>Camera / Photos permission issues</h4>
+        <p class="muted">
+          On iPhone: Settings → MotoCync → enable Camera and Photos.
+        </p>
+
+        <div class="divider"></div>
+
+        <h4>Upload fails or never finishes</h4>
+        <ul class="list">
+          <li>Switch Wi-Fi/cellular and retry.</li>
+          <li>Try a shorter clip.</li>
+          <li>Close and reopen the app.</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h4>Still stuck?</h4>
+        <p class="muted">
+          Email support with your device model and iOS/Android version, plus what you tapped.
+          If possible, include the time the issue happened.
+        </p>
+      </div>
+
+      <div class="card" id="privacy">
+        <h3>Privacy</h3>
+        <p class="muted">
+          MotoCync is designed with a simple privacy approach: no ads, no tracking, no selling personal data.
+          If you upload a dirt bike riding video for analysis, it’s used to generate technique feedback inside the app.
+        </p>
+        <p class="muted">
+          View the full policy here:
+          <a href="https://YOUR-USERNAME.github.io/YOUR-PRIVACY-REPO/" target="_blank" rel="noreferrer">MotoCync Privacy Policy</a>
+        </p>
+      </div>
+
+      <div class="footer">
+        <div>© <span id="year"></span> MotoCync</div>
+        <div class="muted">Replace <code>support@yourdomain.com</code> and the Privacy Policy link before publishing.</div>
+      </div>
+    </div>
+
+    <script>
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // FAQ accordion
+      document.querySelectorAll(".faqItem").forEach((item) => {
+        const btn = item.querySelector(".faqQ");
+        const ans = item.querySelector(".faqA");
+        btn.addEventListener("click", () => {
+          const open = ans.style.display === "block";
+          document.querySelectorAll(".faqA").forEach(a => a.style.display = "none");
+          document.querySelectorAll(".faqQ span").forEach(s => s.textContent = "+");
+          if (!open) {
+            ans.style.display = "block";
+            btn.querySelector("span").textContent = "–";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
